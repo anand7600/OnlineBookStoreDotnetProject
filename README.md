@@ -23,8 +23,8 @@ This is a modern web-based bookstore application built using ASP.NET Core MVC. T
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/Molten-Spider/BookStoreApp.git
-   cd BookStoreApp
+   git clone https://github.com/anand7600/OnlineBookStoreDotnetProject.git
+   cd OnlineBookStoreDotnetProject
    ```
 
 2. Restore the NuGet packages:
@@ -41,7 +41,7 @@ This is a modern web-based bookstore application built using ASP.NET Core MVC. T
 
 1. Navigate to the project directory:
    ```bash
-   cd BookStoreApp
+   cd OnlineBookStoreDotnetProject
    ```
 
 2. Run the application:
