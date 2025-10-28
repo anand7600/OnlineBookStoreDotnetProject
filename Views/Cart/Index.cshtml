@@ -1,0 +1,93 @@
+@model List<(Book Book, int Quantity)>
+
+@{
+    ViewData["Title"] = "Your Shopping Cart";
+}
+
+<div class="container my-5">
+    <div class="text-center">
+        <h1 class="display-4 fw-bold text-primary">🛒 Your Shopping Cart</h1>
+        <p class="text-muted">Review the items in your cart before checkout.</p>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="card shadow-lg border-0 mt-4">
+            <div class="card-body p-4 text-center">
+                <h3 class="text-muted">Your cart is currently empty.</h3>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg mt-3">
+                    Continue Shopping
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-lg border-0">
+            <div class="card-body p-4">
+                @foreach (var (book, quantity) in Model)
+                {
+                    <div class="row mb-4 align-items-center">
+                        <div class="col-md-2">
+                            <img src="@book.ImageUrl" alt="@book.Title" class="img-fluid rounded" />
+                        </div>
+                        <div class="col-md-4">
+                            <h5>
+                                <a asp-controller="Home" asp-action="Details" asp-route-id="@book.Id" 
+                                   class="text-decoration-none">@book.Title</a>
+                            </h5>
+                            <p class="text-muted mb-0">by @book.Author.Name</p>
+                        </div>
+                        <div class="col-md-2">
+                            <span class="h5">@book.Price.ToString("C")</span>
+                        </div>
+                        <div class="col-md-2">
+                            <form asp-action="UpdateQuantity" method="post" class="d-flex align-items-center">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="bookId" value="@book.Id" />
+                                <input type="number" name="quantity" value="@quantity" 
+                                       min="1" class="form-control" style="width: 70px" />
+                                <button type="submit" class="btn btn-sm btn-outline-primary ms-2">
+                                    Update
+                                </button>
+                            </form>
+                        </div>
+                        <div class="col-md-2 text-end">
+                            <form asp-action="RemoveFromCart" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="bookId" value="@book.Id" />
+                                <button type="submit" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-trash"></i> Remove
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    @if (Model.Last().Book.Id != book.Id)
+                    {
+                        <hr />
+                    }
+                }
+
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary">
+                            <i class="bi bi-arrow-left"></i> Continue Shopping
+                        </a>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <div class="h4 mb-3">
+                            Total (@ViewBag.TotalItems items): 
+                            <span class="text-primary">@ViewBag.TotalPrice.ToString("C")</span>
+                        </div>
+                        <form asp-action="Checkout" method="post">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-lock-fill"></i> Proceed to Checkout
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

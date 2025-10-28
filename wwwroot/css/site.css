@@ -39,3 +39,40 @@ h1, h2, h3 {
 .shadow-lg {
     box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
 }
+
+/* --- NEW STYLES --- */
+.book-card {
+    transition: all 0.3s ease;
+    border: 1px solid #eee;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08) !important;
+}
+
+.book-card .card-img-top {
+    aspect-ratio: 2 / 3; /* Common book cover aspect ratio */
+    object-fit: cover;
+    width: 100%;
+}
+
+.book-card .card-title {
+    font-size: 1.1rem;
+    line-height: 1.4;
+    /* Truncate long titles */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;  
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 44px; /* Approx 2 lines */
+}
+
+.book-card .card-title a {
+    color: #333;
+}
+.book-card .card-title a:hover {
+    color: #0d6efd;
+}
+

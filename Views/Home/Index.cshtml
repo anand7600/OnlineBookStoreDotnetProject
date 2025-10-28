@@ -1,44 +1,49 @@
 ﻿@model List<BookStoreApp.Models.Book>
 
+@{
+    ViewData["Title"] = "Bestselling Books";
+}
+
 <div class="container my-5">
-    <div class="text-center mb-5">
+    <div class="text-center mb-4">
         <h1 class="display-4 fw-bold text-primary">📚 Explore Bestselling Books</h1>
         <p class="text-muted">Discover books, authors, and publishers for your next read!</p>
-        <a asp-action="Welcome" class="btn btn-lg btn-success shadow-sm">Get a Personalized Welcome</a>
     </div>
 
-    <form method="get" class="mb-4">
-        <input type="text" name="search" class="form-control w-25 d-inline" placeholder="Search Book" />
-        <button type="submit" class="btn btn-primary">Search</button>
-    </form>
-
-    <div class="card shadow-lg border-0">
-        <div class="card-body p-4">
-            <table class="table table-hover align-middle">
-                <thead class="table-dark text-center">
-                    <tr>
-                        <th>#</th>
-                        <th>Book</th>
-                        <th>Author</th>
-                        <th>Publisher</th>
-                        <th>Edition</th>
-                        <th>Info</th>
-                    </tr>
-                </thead>
-                <tbody>
-                @foreach (var book in Model)
-                {
-                    <tr>
-                        <td class="text-center fw-semibold">@book.Id</td>
-                        <td class="fw-bold">@book.Title</td>
-                        <td>@book.Author.Name</td>
-                        <td>@book.Publisher.Name</td>
-                        <td>@book.Edition</td>
-                        <td class="text-muted">@book.FormatInfo()</td>
-                    </tr>
-                }
-                </tbody>
-            </table>
+    @if (!Model.Any() && !string.IsNullOrEmpty(ViewBag.SearchTerm))
+    {
+        <div class="alert alert-info">
+            <h4 class="alert-heading">No books found</h4>
+            <p>No books match your search term "@ViewBag.SearchTerm". Try searching with different keywords or <a asp-action="Index" class="alert-link">view all books</a>.</p>
         </div>
+    }
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+    @foreach (var book in Model)
+    {
+        <div class="col">
+            <div class="card h-100 shadow-sm book-card">
+                <a asp-action="Details" asp-route-id="@book.Id">
+                    <img src="@(string.IsNullOrEmpty(book.ImageUrl) ? "https://via.placeholder.com/300x450.png?text=Book+Cover" : book.ImageUrl)" class="card-img-top" alt="@book.Title" />
+                </a>
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold text-primary-dark">
+                        <a asp-action="Details" asp-route-id="@book.Id" class="text-decoration-none">@book.Title</a>
+                    </h5>
+                    <p class="card-text text-muted small">by @book.Author.Name</p>
+                    <h4 class="card-text fw-semibold mb-3">@book.Price.ToString("C")</h4>
+
+                    <div class="mt-auto text-center">
+                        <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                            <input type="hidden" name="bookId" value="@book.Id" />
+                            <button type="submit" class="btn btn-primary w-100">
+                                 <i class="bi bi-cart-plus"></i> Add to Cart
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
     </div>
 </div>

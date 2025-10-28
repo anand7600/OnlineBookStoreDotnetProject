@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Collage\\05- Sem-5\\NET\\BookStoreApp\\BookStoreApp.csproj": {}
+    "C:\\Users\\dubey\\Downloads\\BookStoreApp\\BookStoreApp.csproj": {}
   },
   "projects": {
-    "D:\\Collage\\05- Sem-5\\NET\\BookStoreApp\\BookStoreApp.csproj": {
+    "C:\\Users\\dubey\\Downloads\\BookStoreApp\\BookStoreApp.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Collage\\05- Sem-5\\NET\\BookStoreApp\\BookStoreApp.csproj",
+        "projectUniqueName": "C:\\Users\\dubey\\Downloads\\BookStoreApp\\BookStoreApp.csproj",
         "projectName": "BookStoreApp",
-        "projectPath": "D:\\Collage\\05- Sem-5\\NET\\BookStoreApp\\BookStoreApp.csproj",
-        "packagesPath": "C:\\Users\\Krish\\.nuget\\packages\\",
-        "outputPath": "D:\\Collage\\05- Sem-5\\NET\\BookStoreApp\\obj\\",
+        "projectPath": "C:\\Users\\dubey\\Downloads\\BookStoreApp\\BookStoreApp.csproj",
+        "packagesPath": "C:\\Users\\dubey\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\dubey\\Downloads\\BookStoreApp\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Krish\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\dubey\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"

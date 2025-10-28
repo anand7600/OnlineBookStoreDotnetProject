@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Sign up";
+}
+
+<div class="container my-5" style="max-width:520px;">
+    <div class="card shadow-lg">
+        <div class="card-body p-4">
+            <h2 class="mb-3">Create an account</h2>
+            @if (!string.IsNullOrEmpty(ViewBag.Error))
+            {
+                <div class="alert alert-danger">@ViewBag.Error</div>
+            }
+
+            <form method="post" asp-controller="Account" asp-action="Signup">
+                @Html.AntiForgeryToken()
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text" name="username" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" name="confirmPassword" class="form-control" />
+                </div>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-primary">Sign up</button>
+                </div>
+            </form>
+
+            <div class="mt-3 text-center">
+                <a asp-controller="Account" asp-action="Login">Already have an account? Login</a>
+            </div>
+        </div>
+    </div>
+</div>
